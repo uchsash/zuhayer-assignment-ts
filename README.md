@@ -26,64 +26,64 @@
   interface Students {
   email: string;
   }
-
   const someone: Students = {
   name: "Miraz",
   age: 20,
   email: 'miraz@gmail.com'
-};
+  };
 
-console.log(someone);
-```
+  console.log(someone);
+  ```
 - চতুর্থত, একাধিক type থেকে Intersection type বানানো যায়, তবে একাধিক Interface থেকে Intersection Interface বানানো যায় না। তবে Interface-কে extend করা যায়।
-```
-interface User {
-  name: string;
-  email: string;
-}
 
-interface Admin extends User {
-  role: string;
-}
-```
+  ```
+  interface User {
+    name: string;
+    email: string;
+  }
+  
+  interface Admin extends User {
+    role: string;
+  }
+  ```
 - পঞ্চমত, type দিয়ে মূলত একাধিক টাইপকে একসঙ্গে করে type ডিক্লেয়ার করা যায়, যেটা Interface-এ করা যায় না। Interface মূলত ক্লাসের ছাঁচ হিসেবে কাজ করে।
 
 ## Provide an example of using union and intersection types in TypeScript.
 **উত্তর :** Union type এবং Intersection type-এর একটি করে উদারহণ :
 - ** Union type (|)**
-```
-type mixedFormat = string | number | boolean;
-
-function formatValue (value: mixedFormat): mixedFormat {
-    if(typeof value === 'string'){
-        return value.toUpperCase();
-    } else if (typeof value === 'number'){
-        return value * 10;
-    }else {
-        return !value;
-    }
-}
-
-console.log(formatValue('hello'));
-console.log(formatValue(5));
-console.log(formatValue(true));
-```
+  ```
+  type mixedFormat = string | number | boolean;
+  
+  function formatValue (value: mixedFormat): mixedFormat {
+      if(typeof value === 'string'){
+          return value.toUpperCase();
+      } else if (typeof value === 'number'){
+          return value * 10;
+      }else {
+          return !value;
+      }
+  }
+  
+  console.log(formatValue('hello'));
+  console.log(formatValue(5));
+  console.log(formatValue(true));
+  ```
 - **Intersection type (&)**
 ```
-type FrontendDeveloper = {
-    frontendSkills: string[];
-};
-
-type BackendDeveloper = {
-    backendSkills: string[];
-};
-
-type FullStackDeveloper = FrontendDeveloper & BackendDeveloper;
-
-const developer: FullStackDeveloper = {
-    frontendSkills: ['HTML', 'CSS', 'JS', 'React'],
-    backendSkills: ['Node.js', 'MongoDB']
-}
-
-console.log(developer);
+  type FrontendDeveloper = {
+      frontendSkills: string[];
+  };
+  
+  type BackendDeveloper = {
+      backendSkills: string[];
+  };
+  
+  type FullStackDeveloper = FrontendDeveloper & BackendDeveloper;
+  
+  const developer: FullStackDeveloper = {
+      frontendSkills: ['HTML', 'CSS', 'JS', 'React'],
+      backendSkills: ['Node.js', 'MongoDB']
+  }
+  
+  console.log(developer);
 ```
